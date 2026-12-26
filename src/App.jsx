@@ -70,7 +70,6 @@ function Photo({ name, alt, sizes, className, w = 1600, h }) {
 function Intro() {
   return (
     <section className="intro">
-      <Photo name="sunlit-carved-pew-end" h={1067} sizes="100vw" alt="Sunlight falling on a carved wooden pew end" />
       <p>You get posts made from your own sermon <b>without the agency overheads.</b></p>
     </section>
   )
@@ -160,9 +159,10 @@ function About() {
 
 function Faq() {
   return (
-    <section className="split" id="faq">
+    <section className="split faq-section" id="faq">
       <h2>Things <b>pastors ask.</b></h2>
       <div className="faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <Photo name="friends-on-church-steps" h={2390} sizes="360px" alt="A group of people on the steps of a building with a pointed arch doorway" />
     </section>
   )
 }
@@ -220,13 +220,10 @@ export default function App() {
         <TrialForm />
       </main>
       <footer className="footer">
-        <div>
-          <p><strong>Steeple Social</strong>: Sunday’s message, beyond the building.</p>
-          <p>Steeple Social is a trading name of <Todo>[Your full name]</Todo>, <Todo>[Address: town and county at minimum; check what UK rules require]</Todo>.</p>
-          <p>Email: <a href="mailto:hello@steeplesocial.co.uk">hello@steeplesocial.co.uk</a></p>
-          <p>This site uses no cookies and does not track visitors. If you email me, I will only use your details to reply.</p>
-        </div>
-        <Photo name="friends-on-church-steps" h={2390} sizes="220px" alt="Friends larking about on the steps of a church building" />
+        <p><strong>Steeple Social</strong>: Sunday’s message, beyond the building.</p>
+        <p>Steeple Social is a trading name of <Todo>[Your full name]</Todo>, <Todo>[Address: town and county at minimum; check what UK rules require]</Todo>.</p>
+        <p>Email: <a href="mailto:hello@steeplesocial.co.uk">hello@steeplesocial.co.uk</a></p>
+        <p>This site uses no cookies and does not track visitors. If you email me, I will only use your details to reply.</p>
       </footer>
     </>
   )
