@@ -1,9 +1,67 @@
 import { useState } from 'react'
 
+// Plain outline icons for the sample posts. Decorative, so hidden from screen readers.
+const ICONS = {
+  heart: 'M12 20 4.5 12.4a4.6 4.6 0 0 1 6.5-6.5l1 1 1-1a4.6 4.6 0 0 1 6.5 6.5z',
+  comment: 'M4 5h16v11h-9l-4 4v-4H4z',
+  send: 'M3 11 21 4l-6 16-4-7zM11 13 21 4',
+  save: 'M6 4h12v16l-6-5-6 5z',
+  like: 'M4 11h4v9H4zM8 12l4-8c1.7 0 2.5 1.2 2.2 2.7L13.5 10H20l-1.8 10H8',
+  share: 'M13 5l7 6-7 6v-4c-4 0-7 1.5-9 5 0-6 3.5-9.5 9-10z',
+  more: 'M4 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0zM11 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0zM18 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0z',
+  audio: 'M9 18V5l10-2v13M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',
+}
+const Icon = ({ name }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={ICONS[name]} /></svg>
+const Avatar = () => <span className="avatar" aria-hidden="true">YC</span>
+
+function FacebookPost({ image, caption }) {
+  return (
+    <div className="post">
+      <div className="post-head"><Avatar /><strong>Your church name</strong><Icon name="more" /></div>
+      <p className="post-caption">{caption}</p>
+      {image}
+      <div className="post-actions post-actions-words" aria-hidden="true"><span><Icon name="like" />Like</span><span><Icon name="comment" />Comment</span><span><Icon name="share" />Share</span></div>
+    </div>
+  )
+}
+
+// The overlay sits below the post image, so it never covers the headline.
+function InstagramReel({ image, caption }) {
+  return (
+    <div className="post reel">
+      {image}
+      <div className="reel-overlay">
+        <div>
+          <div className="post-head"><Avatar /><strong>yourchurch</strong></div>
+          <p className="post-caption">{caption}</p>
+          <p className="reel-audio"><Icon name="audio" />Original audio</p>
+        </div>
+        <div className="reel-icons" aria-hidden="true"><Icon name="heart" /><Icon name="comment" /><Icon name="send" /><Icon name="more" /></div>
+      </div>
+    </div>
+  )
+}
+
+// "1 of 5" is part of the post image.
+function InstagramCarousel({ image, caption }) {
+  return (
+    <div className="post">
+      <div className="post-head"><Avatar /><strong>yourchurch</strong><Icon name="more" /></div>
+      {image}
+      <div className="post-actions" aria-hidden="true">
+        <span><Icon name="heart" /><Icon name="comment" /><Icon name="send" /></span>
+        <span className="dots"><i /><i /><i /><i /><i /></span>
+        <span><Icon name="save" /></span>
+      </div>
+      <p className="post-caption"><strong>yourchurch</strong> {caption}</p>
+    </div>
+  )
+}
+
 const POSTS = [
-  { img: 'sample-quote', kind: 'A quote post', alt: 'Example quote post reading: What you can’t carry, He already holds.' },
-  { img: 'sample-reel-cover', kind: 'A reel cover', alt: 'Example reel cover reading: Anxious about this week? Start with prayer.' },
-  { img: 'sample-carousel', kind: 'A carousel, first slide', alt: 'Example carousel slide reading: Three reminders for a heavy week.' },
+  { img: 'sample-quote', Frame: FacebookPost, kind: 'A quote post', alt: 'Example quote post reading: What you can’t carry, He already holds.', caption: 'Carrying something heavy? You don’t have to hold it alone. Come and join us this Sunday.' },
+  { img: 'sample-reel-cover', Frame: InstagramReel, kind: 'A reel cover', alt: 'Example reel cover reading: Anxious about this week? Start with prayer.', caption: 'Worried about the week ahead? Bring it to God first. Come and pray with us.' },
+  { img: 'sample-carousel', Frame: InstagramCarousel, kind: 'A carousel, first slide', alt: 'Example carousel slide reading: Three reminders for a heavy week.', caption: 'Has it been a long week? Here are three things to hold on to. Swipe, then share it with a friend.' },
 ]
 
 const STEPS = [
@@ -86,19 +144,16 @@ function SundayToFeed() {
           <div><h3>{send[0]}</h3><p>{send[1]}</p></div>
         </li>
         <li className="flow-draft">
-          <div>
-            <h3>{draft[0]}</h3><p>{draft[1]}</p>
-            <p>These are examples. Yours carry your church’s name and words from your own sermon.</p>
-          </div>
+          <div><h3>{draft[0]}</h3><p>{draft[1]}</p></div>
           {POSTS.map((p) => (
             <figure key={p.img}>
-              <img src={`/images/posts/${p.img}.webp`} width="1080" height="1350" alt={p.alt} loading="lazy" />
+              <p.Frame caption={p.caption} image={<img src={`/images/posts/${p.img}.webp`} width="1080" height="1350" alt={p.alt} loading="lazy" />} />
               <figcaption>{p.kind}</figcaption>
             </figure>
           ))}
         </li>
         <li className="flow-approve">
-          <Photo name="hands-holding-phone-kitchen" h={1067} sizes="(max-width: 820px) 100vw, 60vw" alt="Hands holding a phone in a bright kitchen" />
+          <Photo name="hands-holding-phone-kitchen" h={1067} sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 32vw" alt="Hands holding a phone in a bright kitchen" />
           <div><h3>{approve[0]}</h3><p>{approve[1]}</p></div>
         </li>
       </ol>
@@ -184,10 +239,12 @@ function TrialForm() {
   }
   return (
     <section className="trial" id="trial">
-      <Photo name="friends-on-church-steps" h={1360} sizes="(max-width: 820px) 100vw, 53vw" alt="A group of people on the steps of a building with a pointed arch doorway" />
-      <div>
+      <Photo name="friends-on-church-steps" h={2336} sizes="(max-width: 640px) 100vw, 42vw" alt="A group of people on the steps of a building with a pointed arch doorway" />
+      <div className="trial-intro">
         <h2>Start with a <b>free two-week trial.</b></h2>
         <p>Send me one sermon and I will send back a week of posts to look over. If it is not for you, there is nothing to cancel.</p>
+      </div>
+      <div className="trial-form">
         {state === 'done' ? <p className="thanks" role="status">Thank you. I will be in touch within a day or two.</p> : (
           <form name="trial" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit}>
             <input type="hidden" name="form-name" value="trial" />

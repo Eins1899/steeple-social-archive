@@ -79,4 +79,5 @@ A reel Einstein watched recommends three public skills: `emilkowalski/skills` (a
 - **Email:** hello@steeplesocial.co.uk will use Namecheap Private Email. The mailbox is not set up yet.
 - **Layout:** How it works and the sample posts are one section, "From Sunday to your feed". The six site photos appear once each: spire (hero), pew (send your sermon), phone (you approve), clasped hands (promises, fixed size), stained glass (full-width band), group photo (beside the trial form, house number cropped out, never near "Children are protected"). Pricing has no photo, and there are at most two full-width photos.
 - **Sample posts:** the three posts use their own photos, which appear nowhere else on the site. Sources are in `scripts/post-photos/`.
+- **Sample post frames:** each post is framed in HTML and CSS as it would look in the app: a Facebook post ("Your church name"), an Instagram reel and an Instagram carousel (both "yourchurch"). No counts, no app logos, generic captions. Only Facebook and Instagram.
 - **No wash:** photos are resized, cropped and compressed only. This replaces the pale wash described above.
