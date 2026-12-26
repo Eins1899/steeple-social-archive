@@ -37,3 +37,25 @@ Stock photos, resized and compressed for the web, with no colour changes. The st
 - Photo: https://unsplash.com/photos/people-outside-house-W8dP1Ra04lU
 - Photographer: Joel Mott (@joelmott)
 - Licence: Free to use under the Unsplash License: https://unsplash.com/license
+
+# Photos inside the sample posts
+
+These appear only inside the three example post images in `posts/`, never elsewhere on the site. The web-sized copies used to make them are in `scripts/post-photos/`. The photos are resized and cropped, and the foot of each post is darkened so the church name can be read.
+
+## Rucksack set down on misty grass (quote post)
+- File: `posts/sample-quote.webp`
+- Photo: https://www.pexels.com/photo/black-backpack-on-grass-17492090/
+- Photographer: Erik Mclean
+- Licence: Free to use under the Pexels License: https://www.pexels.com/license/
+
+## Open Bible in window light (reel cover)
+- File: `posts/sample-reel-cover.webp`
+- Photo: https://unsplash.com/photos/white-book-Uc6kiKdW2_g
+- Photographer: Sixteen Miles Out (@sixteenmilesout)
+- Licence: Free to use under the Unsplash License: https://unsplash.com/license
+
+## Stone path into fog (carousel, first slide)
+- File: `posts/sample-carousel.webp`
+- Photo: https://unsplash.com/photos/stone-path-disappearing-into-thick-fog-on-a-hill-acZRiMdCJ28
+- Photographer: Kristina Latypova (@hellokalifornia)
+- Licence: Free to use under the Unsplash License: https://unsplash.com/license
