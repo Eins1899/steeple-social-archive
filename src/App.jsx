@@ -75,34 +75,32 @@ function Intro() {
   )
 }
 
-function SamplePosts() {
+function SundayToFeed() {
+  const [send, draft, approve] = STEPS
   return (
-    <section className="samples" id="samples">
-      <div className="samples-intro">
-        <h2>One sermon, <b>three posts a week.</b></h2>
-        <p>These are examples. Yours carry your church’s name and words from your own sermon.</p>
-      </div>
-      {POSTS.map((p) => (
-        <figure key={p.img}>
-          <img src={`/images/posts/${p.img}.webp`} width="1080" height="1350" alt={p.alt} loading="lazy" />
-          <figcaption>{p.kind}</figcaption>
-        </figure>
-      ))}
-    </section>
-  )
-}
-
-function HowItWorks() {
-  return (
-    <section className="how" id="how">
-      <h2>One sermon in. <b>A week of posts out.</b></h2>
-      <ol className="steps">
-        {STEPS.map(([t, d], i) => (
-          <li key={t} className={i === 2 ? 'step-last' : undefined}>
-            {i === 2 && <Photo name="hands-holding-phone-kitchen" h={1067} sizes="(max-width: 820px) 100vw, 55vw" alt="Hands holding a phone in a bright kitchen" />}
-            <div><h3>{t}</h3><p>{d}</p></div>
-          </li>
-        ))}
+    <section className="flow" id="how">
+      <h2>From Sunday <b>to your feed</b></h2>
+      <ol>
+        <li className="flow-send">
+          <Photo name="sunlit-carved-pew-end" h={1068} sizes="(max-width: 820px) 100vw, 50vw" alt="Sunlight on the carved end of a wooden pew" />
+          <div><h3>{send[0]}</h3><p>{send[1]}</p></div>
+        </li>
+        <li className="flow-draft">
+          <div>
+            <h3>{draft[0]}</h3><p>{draft[1]}</p>
+            <p>These are examples. Yours carry your church’s name and words from your own sermon.</p>
+          </div>
+          {POSTS.map((p) => (
+            <figure key={p.img}>
+              <img src={`/images/posts/${p.img}.webp`} width="1080" height="1350" alt={p.alt} loading="lazy" />
+              <figcaption>{p.kind}</figcaption>
+            </figure>
+          ))}
+        </li>
+        <li className="flow-approve">
+          <Photo name="hands-holding-phone-kitchen" h={1067} sizes="(max-width: 820px) 100vw, 60vw" alt="Hands holding a phone in a bright kitchen" />
+          <div><h3>{approve[0]}</h3><p>{approve[1]}</p></div>
+        </li>
       </ol>
     </section>
   )
@@ -139,8 +137,11 @@ function Band() {
 
 function HowIWork() {
   return (
-    <section className="split">
-      <h2>Careful with your words, <b>your accounts and your people.</b></h2>
+    <section className="split promises-section">
+      <div>
+        <h2>Careful with your words, <b>your accounts and your people.</b></h2>
+        <Photo name="clasped-hands-prayer-pew" h={1488} sizes="320px" alt="Hands clasped in prayer on the back of a pew" />
+      </div>
       <dl className="promises">{PROMISES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </section>
   )
@@ -159,10 +160,13 @@ function About() {
 
 function Faq() {
   return (
-    <section className="split faq-section" id="faq">
+    <section className="faq-section" id="faq">
       <h2>Things <b>pastors ask.</b></h2>
-      <div className="faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-      <Photo name="friends-on-church-steps" h={2390} sizes="360px" alt="A group of people on the steps of a building with a pointed arch doorway" />
+      <div className="faq">
+        {[FAQ.slice(0, 3), FAQ.slice(3)].map((column, i) => (
+          <div key={i}>{column.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        ))}
+      </div>
     </section>
   )
 }
@@ -180,7 +184,7 @@ function TrialForm() {
   }
   return (
     <section className="trial" id="trial">
-      <Photo name="clasped-hands-prayer-pew" h={1488} sizes="(max-width: 820px) 100vw, 45vw" alt="Hands clasped in prayer on the back of a pew" />
+      <Photo name="friends-on-church-steps" h={1360} sizes="(max-width: 820px) 100vw, 53vw" alt="A group of people on the steps of a building with a pointed arch doorway" />
       <div>
         <h2>Start with a <b>free two-week trial.</b></h2>
         <p>Send me one sermon and I will send back a week of posts to look over. If it is not for you, there is nothing to cancel.</p>
@@ -210,11 +214,10 @@ export default function App() {
       <Hero />
       <main>
         <Intro />
-        <SamplePosts />
-        <HowItWorks />
+        <SundayToFeed />
         <Pricing />
-        <Band />
         <HowIWork />
+        <Band />
         <About />
         <Faq />
         <TrialForm />
