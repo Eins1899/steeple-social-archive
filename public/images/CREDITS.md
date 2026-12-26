@@ -1,6 +1,6 @@
 # Photo credits
 
-Stock photos, resized, compressed and lightened with a pale wash for the web. The stained glass photo is cropped to leave out the wall plaques, and the clasped hands photo is trimmed at the bottom. Never caption them as clients, members or "our church".
+Stock photos, resized and compressed for the web, with no colour changes. The stained glass photo is also cropped to leave out the wall plaques. Never caption them as clients, members or "our church".
 
 ## Church spire at sunrise, Wells, Somerset
 - File: `church-spire-sunrise-wells-800.webp`, `church-spire-sunrise-wells-1600.webp`
