@@ -53,7 +53,9 @@ function Hero() {
           <p className="hero-note"><b>Free two-week trial for small UK churches.</b> No card needed. After that it is from £120 a month, and one email cancels it.</p>
         </div>
       </div>
-      <div className="hero-photo hero-photo-missing"><Todo>[Photo to add: church spire at sunrise, Wells]</Todo></div>
+      <img className="hero-photo" src="/images/church-spire-sunrise-wells-1600.webp"
+        srcSet="/images/church-spire-sunrise-wells-800.webp 800w, /images/church-spire-sunrise-wells-1600.webp 1600w"
+        sizes="(max-width: 640px) 128vw, (max-width: 1100px) 80vw, 62vw" width="1600" height="2400" alt="A church spire against a pale sunrise sky" />
     </header>
   )
 }
