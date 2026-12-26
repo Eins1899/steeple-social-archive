@@ -72,3 +72,13 @@ A reel Einstein watched recommends three public skills: `emilkowalski/skills` (a
 3. Rebuild the rest of `src/App.jsx` and `src/styles.css` to match; keep copy and form logic.
 4. Check: no banned patterns from section 4 remain, placeholders still highlighted, prices and tagline exactly as section 3, form posts to the hidden Netlify form, Lighthouse accessibility pass, keyboard focus visible, reduced-motion respected.
 5. Commit and push to `main`; Einstein connects Netlify and DNS.
+
+## Decisions, 26 December
+- **Name and address on the site:** undecided. It depends on whether Einstein trades as a sole trader or a limited company. The placeholders stay until he chooses.
+- **VAT line:** done. The pricing section says: "Prices are as shown. I am not VAT-registered, so no VAT is added."
+- **Email:** hello@steeplesocial.co.uk will use Namecheap Private Email. The mailbox is not set up yet.
+- **Layout:** How it works and the sample posts are one section, "From Sunday to your feed". The six site photos appear once each: spire (hero), pew (send your sermon), phone (you approve), clasped hands (promises, fixed size), stained glass (full-width band), group photo (beside the trial form, house number cropped out, never near "Children are protected"). Pricing has no photo, and there are at most two full-width photos.
+- **Sample posts:** the three posts use their own photos, which appear nowhere else on the site. Sources are in `scripts/post-photos/`.
+- **Sample post frames:** each post is framed in HTML and CSS as it would look in the app: a Facebook post ("Your church name"), an Instagram reel and an Instagram carousel (both "yourchurch"). No counts, no app logos, generic captions. Only Facebook and Instagram.
+- **Group photo faces:** agreed exception to the "at most one or two faces" rule in section 6. Einstein has approved the group photo beside the trial form. The rule still applies to every other photo, and the people are never presented as clients, members or "our church".
+- **No wash:** photos are resized, cropped and compressed only. This replaces the pale wash described above.
