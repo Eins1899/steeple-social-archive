@@ -1,12 +1,9 @@
 import { useState } from 'react'
 
 const POSTS = [
-  { tone: 'rust', tag: 'Quote', title: 'Small faithful steps still count.' },
-  { tone: 'sage', tag: 'Reel · 0:28', title: 'You were never meant to carry it alone.' },
-  { tone: 'gold', tag: 'Carousel · 5 slides', title: 'Start the week held, not hurried.' },
-  { tone: 'rust', tag: 'Quote', title: 'Rest is not the reward. It is the gift.' },
-  { tone: 'sage', tag: 'Reel · 0:31', title: 'What do you do with a good Sunday?' },
-  { tone: 'gold', tag: 'Carousel · 4 slides', title: 'Come as you are.' },
+  { img: 'sample-quote', kind: 'A quote post', alt: 'Example quote post reading: Small faithful steps still count.' },
+  { img: 'sample-reel-cover', kind: 'A reel cover', alt: 'Example reel cover reading: You were never meant to carry it alone.' },
+  { img: 'sample-carousel', kind: 'A carousel, first slide', alt: 'Example carousel slide reading: Start the week held, not hurried.' },
 ]
 
 const STEPS = [
@@ -34,41 +31,48 @@ const FAQ = [
 
 const Todo = ({ children }) => <span className="todo">{children}</span>
 
-function Post({ p }) {
-  return (
-    <div className="post">
-      <div className={`pimg ${p.tone}`}>{p.tag}</div>
-      <h4>{p.title}</h4>
-      <div className="ok">✓ Approved by pastor</div>
-    </div>
-  )
+function Wordmark() {
+  return <a className="wordmark" href="#top" aria-label="Steeple Social, home"><span>Steeple</span><span>Social</span></a>
 }
 
 function Hero() {
-  const words = ['Sunday’s', 'message,', 'beyond', 'the', 'building.']
   return (
-    <header className="hero wrap" id="top">
-      <div className="avail"><i className="dot" /> Free two-week trial for small UK churches</div>
-      <h1>
-        {words.map((w, i) => (
-          <span key={i} className={'w' + (i >= 2 ? ' em' : '')} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>{w} </span>
-        ))}
-      </h1>
-      <p className="lead">Steeple Social turns your sermon into three short, captioned posts a week for Instagram and Facebook. Nothing goes out until you have approved it.</p>
-      <div className="cta">
-        <a className="pill" href="#trial">Ask for a free trial</a>
-        <a className="ghost" href="#pricing">See pricing</a>
+    <header className="hero" id="top">
+      <div className="hero-main">
+        <nav className="topnav" aria-label="Main">
+          <Wordmark />
+          <div className="topnav-links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#trial">Free trial</a></div>
+        </nav>
+        <div className="hero-copy">
+          <h1>Sunday’s message, <b>beyond the building.</b></h1>
+          <p className="hero-lead">Steeple Social turns your sermon into three short, captioned posts a week for Instagram and Facebook. Nothing goes out until you have approved it.</p>
+          <div className="hero-actions">
+            <a className="btn" href="#trial">Ask for a free trial</a>
+            <a className="textlink" href="#pricing">See pricing</a>
+          </div>
+          <p className="hero-note"><b>Free two-week trial for small UK churches.</b> No card needed. After that it is from £120 a month, and one email cancels it.</p>
+        </div>
       </div>
-      <ul className="terms">
-        <li><b>£120</b> a month to start</li>
-        <li><b>2 weeks</b> free, no card</li>
-        <li><b>1 email</b> to cancel any month</li>
-      </ul>
-      <div className="ticker" aria-hidden="true">
-        <div className="track">{[...POSTS, ...POSTS].map((p, i) => <Post key={i} p={p} />)}</div>
-      </div>
-      <p className="fine center">Example posts. Yours carry your church’s name and words from your own sermon.</p>
+      <div className="hero-photo hero-photo-missing"><Todo>[Photo to add: church spire at sunrise, Wells]</Todo></div>
     </header>
+  )
+}
+
+function SamplePosts() {
+  return (
+    <section className="samples" id="samples">
+      <div className="samples-intro">
+        <h2>One sermon, <b>three posts a week.</b></h2>
+        <p>These are examples. Yours carry your church’s name and words from your own sermon.</p>
+        <p><Todo>[Placeholder wording on these three posts: swap for the real sample posts]</Todo></p>
+      </div>
+      {POSTS.map((p) => (
+        <figure key={p.img}>
+          <img src={`/images/posts/${p.img}.webp`} width="1080" height="1350" alt={p.alt} loading="lazy" />
+          <figcaption>{p.kind}</figcaption>
+        </figure>
+      ))}
+    </section>
   )
 }
 
@@ -130,16 +134,8 @@ function TrialForm() {
 export default function App() {
   return (
     <>
-      <div className="wrap">
-        <nav>
-          <a className="logo" href="#top">
-            <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0V6M3 28V14L10 6L17 14V28Z" fill="none" stroke="#B4492C" strokeWidth="2" strokeLinejoin="round" /></svg>
-            Steeple Social
-          </a>
-          <div className="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a className="pill" href="#trial">Free trial</a></div>
-        </nav>
-      </div>
       <Hero />
+      <SamplePosts />
       <section id="how"><div className="wrap">
         <div className="eyebrow">How it works</div><h2>One sermon in. A week of posts out.</h2>
         <div className="steps">{STEPS.map(([t, d], i) => <div className="step" key={t}><div className="n">{i + 1}</div><h3>{t}</h3><p>{d}</p></div>)}</div>
