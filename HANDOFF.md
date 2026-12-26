@@ -72,3 +72,8 @@ A reel Einstein watched recommends three public skills: `emilkowalski/skills` (a
 3. Rebuild the rest of `src/App.jsx` and `src/styles.css` to match; keep copy and form logic.
 4. Check: no banned patterns from section 4 remain, placeholders still highlighted, prices and tagline exactly as section 3, form posts to the hidden Netlify form, Lighthouse accessibility pass, keyboard focus visible, reduced-motion respected.
 5. Commit and push to `main`; Einstein connects Netlify and DNS.
+
+## Decisions, 26 December
+- **Name and address on the site:** undecided. It depends on whether Einstein trades as a sole trader or a limited company. The placeholders stay until he chooses.
+- **VAT line:** done. The pricing section says: "Prices are as shown. I am not VAT-registered, so no VAT is added."
+- **Email:** hello@steeplesocial.co.uk will use Namecheap Private Email. The mailbox is not set up yet.

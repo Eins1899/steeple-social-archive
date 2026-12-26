@@ -21,7 +21,7 @@ Stock photos, resized and compressed for the web, with no colour changes. The st
 - Licence: Free to use under the Pexels License: https://www.pexels.com/license/
 
 ## Stained glass light on a plain wall and chairs
-- File: `stained-glass-window-light-chapel-800.webp`, `stained-glass-window-light-chapel-1600.webp`
+- File: `stained-glass-window-light-chapel-800.webp`, `stained-glass-window-light-chapel-1600.webp`, `stained-glass-window-light-chapel-2400.webp`
 - Photo: https://www.pexels.com/photo/church-interior-with-stained-glass-window-19132787/
 - Photographer: Sueda Dilli
 - Licence: Free to use under the Pexels License: https://www.pexels.com/license/
