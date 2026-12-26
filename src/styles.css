@@ -42,13 +42,12 @@ section{padding:clamp(64px,8vw,120px) var(--side)}
 .flow img{position:relative;z-index:1;width:100%;height:auto}
 .flow-send{grid-template-columns:1.15fr 1fr;align-items:end}
 .flow .flow-send{gap:clamp(28px,4vw,56px)}
-/* the three posts are the centrepiece, so the row is a little wider than the page margins */
-.flow .flow-draft{--out:min(0px,calc(32px - var(--side)));grid-template-columns:1.08fr 1fr 1.07fr;margin-inline:var(--out);gap:32px 24px}
-.flow-draft>div{grid-column:1/-1;margin-left:calc(0px - var(--out))}
+/* the three posts are the centrepiece of the section */
+.flow .flow-draft{grid-template-columns:1.08fr 1fr 1.07fr;gap:32px 24px}
+.flow-draft>div{grid-column:1/-1}
 .flow-approve{grid-template-columns:minmax(0,1fr) 1.9fr;align-items:center}
 .flow .flow-approve{gap:clamp(28px,4vw,56px)}
 .flow-draft:before,.flow-approve:before{content:"";position:absolute;bottom:100%;left:24px;height:var(--link);border-left:2px solid var(--char);transform:scaleY(.7)}
-.flow-draft:before{left:calc(24px - var(--out))}
 .flow figure{margin:0;display:flex;flex-direction:column}
 .flow figcaption{font-size:16px;color:var(--mid);margin-top:12px}
 /* sample posts, framed as they would look in the app */
@@ -137,7 +136,7 @@ div.portrait{border:1px solid var(--rule);display:flex;align-items:center;justif
 .flow ol{grid-template-columns:1fr 1fr;gap:var(--link) 24px}
 .flow-send{grid-column:1/-1}
 .flow .flow-draft{display:contents}
-.flow-draft>div{margin:0;position:relative}
+.flow-draft>div{position:relative}
 .flow-draft>div:before{content:"";position:absolute;bottom:100%;left:24px;height:var(--link);border-left:2px solid var(--char);transform:scaleY(.7)}
 .flow-draft>div,.flow-draft figure{margin-bottom:calc(32px - var(--link))}
 .flow-draft figure:last-child{margin-bottom:0}
